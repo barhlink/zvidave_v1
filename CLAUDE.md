@@ -45,7 +45,7 @@ Starší soubory `assets/css/main.css`, `bold.css`, `assets/js/main.js`, `bold.j
 
 1. **Blog** – sekce je zatím skrytá (`hidden`) a odkazy na ni v menu a patičce jsou zakomentované, dokud nebude první článek. Karta článku má zástupné texty (`[datum]`, `[Název článku]`, perex, `href="#"`). Hledej komentář `BLOG` ve všech čtyřech souborech. Články budou nejspíš jen česky – u cizích jazyků to pak napsat.
 2. **Kontaktní e-mail** – teď je tam školní adresa. Zvážit vlastní adresu projektu.
-3. **Ověřit tvrzení na stránce:** zda hry opravdu fungují na interaktivní tabuli a zda Badatelský deník už existuje.
+3. ~~Ověřit tvrzení na stránce~~ – hotovo: věta o interaktivní tabuli je zmírněná na „počítač i tablet“ (na tabuli zatím nevyzkoušeno), Badatelský deník ve Vrstvičce existuje.
 4. **Cizí jazyky:** hry jsou zatím jen česky (u Vrstvičky je štítek „in Czech“ apod., Listy mají větu, že texty jsou česky). Kontakt slibuje odpověď česky nebo anglicky – nechat Baru potvrdit.
 5. **Kořenový `index.html`** zůstal původní (přesměrování podle jazyka prohlížeče) – zkontrolovat, že vede na nové stránky.
 6. **Safari** zatím nikdo neotestoval; Chromium na desktopu i mobilu je v pořádku (bez chyb v konzoli, bez vodorovného posunu).
