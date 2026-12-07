@@ -9,7 +9,7 @@ Tahle větev obsahuje nový vzhled úvodní stránky („Uklizená s charakterem
 ### Struktura
 
 ```
-index.html         výběr jazyka (kořen webu, x-default)
+index.html         kořen webu: přesměrování na /cs/ (nebo na uložený jazyk)
 robots.txt, sitemap.xml   sitemap generuje tools/sitemap.py
 cs/index.html      úvodní stránka – čeština (zdrojová verze)
 en/index.html      angličtina (britská)
@@ -18,7 +18,7 @@ uk/index.html      ukrajinština (načítá navíc assets/css/azbuka.css)
 cs/hry/vrstvicka.html   hra Vrstvička (samostatná, jen česky – nová stránka ji nemění)
 assets/css/zvidave.css  styly nové stránky; písma Baloo 2 a Nunito jsou vložená v base64 (latinka + čeština)
 assets/css/azbuka.css   Nunito s azbukou; v ukrajinské verzi jsou nadpisy v Nunitu, protože Baloo 2 azbuku nemá
-assets/js/zvidave.js    mobilní menu, zapamatování jazyka, lepivá lišta se stínem, let vlaštovky v logu, lodička v patičce, minihra „součet 10“
+assets/js/zvidave.js    mobilní menu, zapamatování jazyka, lišta s nabídkou jazyka, lepivá lišta se stínem, let vlaštovky v logu, lodička v patičce, minihra „součet 10“
 assets/img/             ilustrace (WebP) a textura papíru
 ```
 
@@ -38,9 +38,11 @@ Starší soubory `assets/css/main.css`, `bold.css`, `assets/js/main.js`, `bold.j
 ### Vyhledávače (SEO)
 
 - Web běží na GitHub Pages: serverová přesměrování (301) nejdou, `.htaccess` ani `_redirects` se neuplatní.
-- **Kořen `/`** je stránka s výběrem jazyka a zároveň `x-default` v hreflang. Bez uložené volby nepřesměrovává, aby ji vyhledávače viděly. Po výběru jazyka (na kořeni i v přepínači jazyků) se volba uloží do `localStorage` (`zvidave-jazyk`) a kořen pak posílá rovnou na zvolenou verzi. `/?jazyk` zobrazí výběr vždy.
+- **Kořen `/`** okamžitě přesměruje na `/cs/` přes `<meta http-equiv="refresh" content="0">` (Google ho bere jako 301) a má canonical `/cs/`. Kdo si jazyk už vybral (přepínač v hlavičce nebo lišta níže uloží volbu do `localStorage` jako `zvidave-jazyk`), toho skript v kořeni pošle rovnou na jeho verzi. Jazyk prohlížeče se k přesměrování nepoužívá – Googlebot se hlásí anglicky a dostal by jiný cíl než z HTML.
+- **Lišta s nabídkou jazyka** (`zvidave.js`, styl `.nabidka-jazyka`): když jazyk prohlížeče odpovídá jiné verzi webu a návštěvník si ještě nevybral, ukáže se nad hlavičkou odkaz na jeho verzi. Nic nepřesměrovává. Zavřením se uloží aktuální jazyk.
+- `x-default` v hreflang je `/cs/`.
 - Každá stránka má v `<head>`: správný `lang`, vlastní přeložený title a description, canonical sama na sebe (absolutní URL, adresáře s lomítkem na konci – `/fr/`, ne `/fr/index.html`), hreflang na všechny jazykové verze včetně sebe a `x-default`, og:* a JSON-LD.
-- Úvodní stránky: hreflang cs/en/fr/uk + x-default `https://zvidave.cz/`. Listy: cs/en + x-default `/cs/listy/` (generuje build v repu listy). Vrstvička: jen česky, bez hreflang.
+- Úvodní stránky: hreflang cs/en/fr/uk + x-default `https://zvidave.cz/cs/`. Listy: cs/en + x-default `/cs/listy/` (generuje build v repu listy). Vrstvička: jen česky, bez hreflang.
 - **Nová hra** = title, description, canonical, og:*, JSON-LD `LearningResource` (ročník, věk, doba, zdarma) a krátký statický popis pro rodiče a učitele v HTML (ne až z JS). Rozpracované hry bez stránky nemají odkaz.
 - **Po každé nové nebo přejmenované stránce** spusť `python3 tools/sitemap.py`. Skript přečte canonical a hreflang ze všech stránek, zkontroluje je (vzájemnost, lang, title, description, noindex) a přepíše `sitemap.xml`. `python3 tools/sitemap.py --kontrola` jen kontroluje. `robots.txt` na sitemap odkazuje.
 
@@ -58,7 +60,7 @@ Starší soubory `assets/css/main.css`, `bold.css`, `assets/js/main.js`, `bold.j
 2. **Kontaktní e-mail** – teď je tam školní adresa. Zvážit vlastní adresu projektu.
 3. ~~Ověřit tvrzení na stránce~~ – hotovo: věta o interaktivní tabuli je zmírněná na „počítač i tablet“ (na tabuli zatím nevyzkoušeno), Badatelský deník ve Vrstvičce existuje.
 4. **Cizí jazyky:** hry jsou zatím jen česky (u Vrstvičky je štítek „in Czech“ apod., Listy mají větu, že texty jsou česky). Kontakt slibuje odpověď česky nebo anglicky – nechat Baru potvrdit.
-5. ~~Kořenový `index.html`~~ – hotovo: je z něj stránka s výběrem jazyka (viz Vyhledávače).
+5. ~~Kořenový `index.html`~~ – hotovo: přesměrování na /cs/ + lišta s nabídkou jazyka (viz Vyhledávače).
 6. **Safari** zatím nikdo neotestoval; Chromium na desktopu i mobilu je v pořádku (bez chyb v konzoli, bez vodorovného posunu).
 7. Před sloučením smazat nepoužívané starší soubory (viz Struktura).
 

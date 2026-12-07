@@ -240,6 +240,13 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px;b
 .copyright{text-align:right}
 
 /* ---------- Omezení pohybu ---------- */
+/* ---------- Nabídka jazyka podle prohlížeče (vkládá zvidave.js) ---------- */
+.nabidka-jazyka{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 24px;padding:16px var(--okraj);background:var(--zelena-tmava);color:var(--krem);font-weight:700}
+.nabidka-jazyka .tl{min-height:48px;padding:0 24px}
+.nabidka-zavrit{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:0;border-radius:var(--r-s);background:transparent;color:var(--krem);font-size:28px;line-height:1;cursor:pointer}
+.nabidka-zavrit:hover{background:rgba(255,255,255,.12)}
+@media (max-width:600px){.nabidka-jazyka{padding:16px;text-align:center}}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .logo.leti .vlastovka,.logo.leti .draha,.lodicka.pluje-tam,.lodicka.pluje-zpet{animation-duration:.01s!important}

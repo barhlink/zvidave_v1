@@ -2,22 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://zvidave.cz/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://zvidave.cz/cs/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zvidave.cz/en/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://zvidave.cz/fr/"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://zvidave.cz/uk/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://zvidave.cz/"/>
-  </url>
-  <url>
     <loc>https://zvidave.cz/cs/</loc>
     <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://zvidave.cz/cs/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://zvidave.cz/en/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://zvidave.cz/fr/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://zvidave.cz/uk/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://zvidave.cz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zvidave.cz/cs/"/>
   </url>
   <url>
     <loc>https://zvidave.cz/cs/hry/vrstvicka.html</loc>
@@ -37,7 +28,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://zvidave.cz/en/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://zvidave.cz/fr/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://zvidave.cz/uk/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://zvidave.cz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zvidave.cz/cs/"/>
   </url>
   <url>
     <loc>https://zvidave.cz/en/listy/</loc>
@@ -53,7 +44,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://zvidave.cz/en/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://zvidave.cz/fr/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://zvidave.cz/uk/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://zvidave.cz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zvidave.cz/cs/"/>
   </url>
   <url>
     <loc>https://zvidave.cz/uk/</loc>
@@ -62,6 +53,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://zvidave.cz/en/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://zvidave.cz/fr/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://zvidave.cz/uk/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://zvidave.cz/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zvidave.cz/cs/"/>
   </url>
 </urlset>

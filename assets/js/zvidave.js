@@ -38,13 +38,55 @@
   var tx = TEXTY[document.documentElement.lang] || TEXTY.cs;
 
   /* ---------- Zapamatovat zvolený jazyk ----------
-     Kořen webu (/) podle toho příště pošle rovnou na správnou verzi.
+     Kořen webu (/) podle toho příště pošle rovnou na správnou verzi (jinak na /cs/).
      Ukládá se jen v prohlížeči, nikam se neposílá. */
+  var ulozJazyk = function (j) {
+    try { localStorage.setItem('zvidave-jazyk', j); } catch (e) {}
+  };
   document.querySelectorAll('.jazyky a[lang]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      try { localStorage.setItem('zvidave-jazyk', a.getAttribute('lang')); } catch (e) {}
-    });
+    a.addEventListener('click', function () { ulozJazyk(a.getAttribute('lang')); });
   });
+
+  /* ---------- Nabídka jazyka podle prohlížeče ----------
+     Nic nepřesměrovává: jen ukáže lištu s odkazem na verzi v jazyce prohlížeče.
+     Nezobrazí se, když si návštěvník jazyk už jednou vybral (nebo lištu zavřel). */
+  var NABIDKA = {
+    cs: { text: 'Web je i\u00a0v\u00a0češtině.', odkaz: 'Přejít na českou verzi', zavrit: 'Zavřít' },
+    en: { text: 'This website is also available in English.', odkaz: 'Go to the English version', zavrit: 'Close' },
+    fr: { text: 'Ce site existe aussi en français.', odkaz: 'Voir la version française', zavrit: 'Fermer' },
+    uk: { text: 'Цей сайт є також українською.', odkaz: 'Перейти до української версії', zavrit: 'Закрити' }
+  };
+  (function () {
+    var tady = document.documentElement.lang;
+    var prepinac = document.querySelector('.jazyky');
+    if (!NABIDKA[tady] || !prepinac) return;
+    try { if (localStorage.getItem('zvidave-jazyk')) return; } catch (e) { return; }
+    var jazyky = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    var cil = null;
+    for (var i = 0; i < jazyky.length && !cil; i++) {
+      var j = String(jazyky[i]).slice(0, 2).toLowerCase();
+      if (NABIDKA[j]) cil = j;
+    }
+    if (!cil || cil === tady) return;
+    var n = NABIDKA[cil];
+    var lista = document.createElement('div');
+    lista.className = 'nabidka-jazyka';
+    lista.setAttribute('lang', cil);
+    lista.setAttribute('role', 'region');
+    lista.setAttribute('aria-label', n.odkaz);
+    lista.innerHTML = '<p></p><a class="tl tl-ruzove" hreflang="' + cil + '" href="../' + cil + '/"></a>' +
+      '<button type="button" class="nabidka-zavrit"><span aria-hidden="true">×</span></button>';
+    lista.querySelector('p').textContent = n.text;
+    lista.querySelector('a').textContent = n.odkaz + ' →';
+    lista.querySelector('button').setAttribute('aria-label', n.zavrit);
+    lista.querySelector('a').addEventListener('click', function () { ulozJazyk(cil); });
+    lista.querySelector('button').addEventListener('click', function () {
+      ulozJazyk(tady);
+      lista.remove();
+    });
+    var hlavicka = document.querySelector('.lista');
+    hlavicka.parentNode.insertBefore(lista, hlavicka);
+  })();
 
   /* ---------- Mobilní menu ---------- */
   var menuBtn = document.querySelector('.menu-tlacitko');
