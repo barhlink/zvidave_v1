@@ -37,6 +37,15 @@
   };
   var tx = TEXTY[document.documentElement.lang] || TEXTY.cs;
 
+  /* ---------- Zapamatovat zvolený jazyk ----------
+     Kořen webu (/) podle toho příště pošle rovnou na správnou verzi.
+     Ukládá se jen v prohlížeči, nikam se neposílá. */
+  document.querySelectorAll('.jazyky a[lang]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      try { localStorage.setItem('zvidave-jazyk', a.getAttribute('lang')); } catch (e) {}
+    });
+  });
+
   /* ---------- Mobilní menu ---------- */
   var menuBtn = document.querySelector('.menu-tlacitko');
   var nav = document.getElementById('navigace');

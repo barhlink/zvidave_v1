@@ -3,7 +3,36 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Vrstvička — nauč se nastavit 3D tiskárnu</title>
+<title>Vrstvička – výuková hra o 3D tisku pro děti | Zvídavě.cz</title>
+<meta name="description" content="Vrstvička je online hra pro děti z 2.–5. třídy ZŠ. Děti nastavují 3D tiskárnu – vybírají materiál, výplň a rychlost tisku – a zjišťují, jak to ovlivní výsledek. Zdarma a bez registrace.">
+<link rel="canonical" href="https://zvidave.cz/cs/hry/vrstvicka.html">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zvídavě.cz">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Vrstvička – výuková hra o 3D tisku pro děti | Zvídavě.cz">
+<meta property="og:description" content="Vrstvička je online hra pro děti z 2.–5. třídy ZŠ. Děti nastavují 3D tiskárnu – vybírají materiál, výplň a rychlost tisku – a zjišťují, jak to ovlivní výsledek. Zdarma a bez registrace.">
+<meta property="og:url" content="https://zvidave.cz/cs/hry/vrstvicka.html">
+<meta property="og:image" content="https://zvidave.cz/assets/og-obrazek.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Vrstvička – badatelská dílna 3D tisku",
+  "url": "https://zvidave.cz/cs/hry/vrstvicka.html",
+  "inLanguage": "cs",
+  "learningResourceType": "Hra",
+  "educationalLevel": "2.–5. třída ZŠ",
+  "typicalAgeRange": "7-11",
+  "timeRequired": "PT15M",
+  "about": "Jak se nastavuje 3D tiskárna",
+  "teaches": "Nastavení 3D tisku: materiál, výplň a rychlost; badatelský postup",
+  "isAccessibleForFree": true,
+  "audience": { "@type": "EducationalAudience", "educationalRole": ["student", "teacher"] },
+  "description": "Děti si vyzkouší, jak se nastavuje 3D tiskárna. Vyberou předmět, zvolí nastavení tisku a sledují výsledek. Pokusy si zapisují do Badatelského deníku.",
+  "isPartOf": { "@type": "WebSite", "name": "Zvídavě.cz", "url": "https://zvidave.cz/" }
+}
+</script>
 <!-- Vrstvička © Zvídavě.cz | CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,6 +98,15 @@
       radial-gradient(900px 500px at -10% 110%, oklch(0.94 0.025 165 / .45), transparent 60%);
   }
   #root{ position:relative; z-index:1; }
+  /* Statický popis pro rodiče a učitele – zobrazí se i bez JavaScriptu */
+  .o-hre{ position:relative; z-index:1; max-width:860px; margin:48px auto 0; padding:32px 24px 48px; border-top:1px solid var(--line); color:var(--ink-2); }
+  .o-hre h2{ font-size:28px; color:var(--ink); margin-bottom:16px; }
+  .o-hre p{ margin:0 0 16px; max-width:68ch; }
+  .o-hre dl{ display:grid; grid-template-columns:minmax(140px,max-content) 1fr; gap:12px 24px; margin:24px 0; }
+  .o-hre dt{ font-weight:700; color:var(--ink); }
+  .o-hre dd{ margin:0; }
+  .o-hre a{ color:var(--sage-ink); font-weight:700; }
+  @media (max-width:600px){ .o-hre dl{ grid-template-columns:1fr; gap:4px; } .o-hre dd{ margin-bottom:12px; } }
 
   h1,h2,h3,h4{
     font-family: var(--display);
@@ -271,6 +309,22 @@
 </head>
 <body>
   <div id="root"></div>
+
+  <section class="o-hre" aria-labelledby="o-hre-nadpis">
+    <h2 id="o-hre-nadpis">O hře pro rodiče a učitele</h2>
+    <p>Vrstvička je krátká výuková hra o 3D tisku pro děti z 2. až 5. třídy ZŠ. Hraje se v prohlížeči na počítači nebo tabletu, zdarma a bez registrace.</p>
+    <dl>
+      <dt>Pro koho</dt>
+      <dd>Pro děti od 7 do 11 let (2.–5. třída). Můžou hrát samostatně, ve dvojicích nebo společně s celou třídou.</dd>
+      <dt>Co se děti naučí</dt>
+      <dd>Vyberou předmět, který chtějí vytisknout, třeba herní kostku nebo květináč, a nastaví materiál, výplň a rychlost tisku. Zjistí, jak nastavení ovlivní pevnost, hmotnost a vzhled výrobku. Zkoušejí, porovnávají a z nepovedených pokusů vyvozují závěry.</dd>
+      <dt>Badatelský deník</dt>
+      <dd>Pokusy si děti zapisují do Badatelského deníku, takže se k nim můžete vrátit a probrat je společně.</dd>
+      <dt>Jak dlouho</dt>
+      <dd>Zhruba 15 minut. Hodí se jako část hodiny informatiky nebo jako úvod k práci se skutečnou 3D tiskárnou.</dd>
+    </dl>
+    <p>Další hry a tipy do výuky najdete na <a href="../">Zvídavě.cz</a>.</p>
+  </section>
 
   <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
   <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>

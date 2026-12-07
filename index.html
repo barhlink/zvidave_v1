@@ -1,26 +1,176 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="cs">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zvídavě</title>
-  <link rel="icon" href="favicon.ico" sizes="32x32">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
-  <script>
-    (function () {
-      var supported = ['cs', 'en', 'uk', 'fr'];
-      var lang = (navigator.language || navigator.userLanguage || 'cs').split('-')[0].toLowerCase();
-      var target = supported.indexOf(lang) !== -1 ? lang : 'cs';
-      window.location.replace('/' + target + '/');
-    })();
-  </script>
-  <noscript>
-    <meta http-equiv="refresh" content="0; url=/cs/">
-  </noscript>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zvídavě.cz – vzdělávací hry pro děti · Learning games for children · Навчальні ігри для дітей</title>
+<meta name="description" content="Vzdělávací hry pro děti na 1. stupni ZŠ – online, zdarma a bez registrace. Learning games for primary school. Jeux éducatifs pour l’école primaire. Навчальні ігри для початкової школи.">
+<link rel="canonical" href="https://zvidave.cz/">
+<link rel="alternate" hreflang="cs" href="https://zvidave.cz/cs/">
+<link rel="alternate" hreflang="en" href="https://zvidave.cz/en/">
+<link rel="alternate" hreflang="fr" href="https://zvidave.cz/fr/">
+<link rel="alternate" hreflang="uk" href="https://zvidave.cz/uk/">
+<link rel="alternate" hreflang="x-default" href="https://zvidave.cz/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<meta name="theme-color" content="#036766">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zvídavě.cz">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="uk_UA">
+<meta property="og:title" content="Zvídavě.cz – vzdělávací hry pro děti">
+<meta property="og:description" content="Výukové hry pro 1. stupeň ZŠ v češtině, angličtině, francouzštině a ukrajinštině. Online, zdarma, bez registrace a bez reklam.">
+<meta property="og:url" content="https://zvidave.cz/">
+<meta property="og:image" content="https://zvidave.cz/assets/og-obrazek.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
+<script>
+/* Pokud si návštěvník už jednou vybral jazyk, pošleme ho rovnou na jeho verzi.
+   Volba je uložená jen v jeho prohlížeči. Bez uložené volby (např. vyhledávače) se nepřesměrovává.
+   Adresa /?jazyk výběr zobrazí vždy. */
+(function () {
+  try {
+    var j = localStorage.getItem('zvidave-jazyk');
+    if (location.search.indexOf('jazyk') === -1 && ['cs', 'en', 'fr', 'uk'].indexOf(j) !== -1) location.replace('/' + j + '/');
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="/assets/css/zvidave.css">
+<link rel="stylesheet" href="/assets/css/azbuka.css">
+<style>
+/* azbuka.css přidává jen azbuku do Nunita; nadpisy zůstávají v Baloo 2, ukrajinské v Nunitu */
+:root{--nadpisy:"Baloo 2",system-ui,sans-serif}
+h1,h2,h3{font-weight:700}
+[lang="uk"] h2{font-family:"Nunito",system-ui,sans-serif;font-weight:800}
+.vyber{max-width:1120px;margin:0 auto;padding:48px 24px 32px}
+.vyber-uvod{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;padding:48px;border-radius:var(--r-l);background:var(--zelena);color:var(--krem)}
+.vyber-uvod h1{font-size:40px;line-height:1.15;margin-top:24px}
+.vyber-uvod .podnadpis{margin-top:16px;font-size:17px;color:var(--zelena-svetla)}
+.vyber-uvod .podnadpis span{display:block}
+.vyber-uvod .kruh{width:220px}
+.jazyky-karty{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:32px;padding:0;list-style:none}
+.jazyk-karta{position:relative;display:flex;flex-direction:column;gap:8px;height:100%;padding:32px;color:var(--ink);text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.jazyk-karta:hover{color:var(--ink);transform:translateY(-2px);box-shadow:0 16px 32px -20px rgba(18,64,63,.45)}
+.jazyk-karta h2{font-size:28px;line-height:1.2}
+.jazyk-karta p{color:var(--ink-tlumeny)}
+.jazyk-karta .pokracovat{margin-top:auto;padding-top:16px;font-weight:700;color:var(--zelena)}
+.jazyk-karta .doporuceno{align-self:flex-start;padding:2px 12px;border-radius:999px;background:var(--ruzova-svetla);color:var(--ruzova-tmava);font-size:14px;font-weight:700}
+.jazyk-karta.doporucena{border:2px solid var(--zelena);box-shadow:0 0 0 6px var(--zelena-svetla)}
+.pamet{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 32px;margin-top:32px;padding:32px;font-size:14px;color:var(--ink-tlumeny)}
+.pamet h2{grid-column:1/-1;font-size:20px;color:var(--ink)}
+.vyber-paticka{max-width:1120px;margin:0 auto;padding:16px 24px 48px;font-size:14px;color:var(--ink-tlumeny)}
+@media (max-width:760px){
+  .vyber{padding:24px 16px}
+  .vyber-uvod{grid-template-columns:1fr;padding:32px 24px}
+  .vyber-uvod .kruh{display:none}
+  .vyber-uvod h1{font-size:28px}
+  .vyber-uvod svg{width:180px;height:auto}
+  .jazyky-karty,.pamet{grid-template-columns:1fr}
+  .jazyk-karta,.pamet{padding:24px}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Zvídavě.cz",
+  "url": "https://zvidave.cz/",
+  "inLanguage": ["cs", "en", "fr", "uk"],
+  "description": "Výukové hry pro 1. stupeň ZŠ, které vznikají přímo ve třídě. Online, zdarma, bez registrace, bez reklam a bez sběru dat o dětech."
+}
+</script>
 </head>
 <body>
-  <p><a href="/cs/">Pokračujte na českou verzi</a></p>
+<main class="vyber">
+  <header class="vyber-uvod">
+    <div>
+      <span class="sr">Zvídavě.cz</span>
+      <svg viewBox="0 30 630 146" width="240" height="56" aria-hidden="true">
+      <path d="M40.1 154 87.3 95.6H93.4Q98.4 99.8 98.4 106.5Q98.4 109.4 97 112.2Q95.7 115 93.6 117.7L46.7 176H39.5Q37.6 174.4 36.3 171.6Q35 168.9 35 165.5Q35 162.5 36.5 159.5Q38 156.6 40.1 154ZM42.2 176 51.5 159.5H97.1Q97.9 160.8 98.6 162.9Q99.3 165 99.3 167.5Q99.3 171.9 97.4 173.9Q95.4 176 92.1 176ZM89.5 95.6 82.2 112.2H38.3Q37.5 110.8 36.8 108.8Q36.1 106.7 36.1 104.2Q36.1 99.9 38.1 97.8Q40.1 95.6 43.5 95.6ZM161.1 111.3Q165.1 111.3 167.9 113.1Q170.6 114.9 170.6 119.2Q170.6 121.5 169.2 126.5Q167.9 131.6 165.7 138.1Q163.5 144.7 160.9 151.6Q158.3 158.5 155.6 164.5Q153 170.5 150.9 174.4Q149.5 175.5 146.3 176.3Q143.2 177.2 139.3 177.2Q134.8 177.2 131.6 176Q128.3 174.8 127 172.3Q125.6 169.6 123.5 164.5Q121.4 159.5 119 153.1Q116.6 146.7 114.2 139.8Q111.9 133 109.9 126.7Q107.9 120.3 106.7 115.5Q108.4 113.8 111.1 112.6Q113.8 111.3 117 111.3Q121.1 111.3 123.7 113.1Q126.4 114.8 127.6 119.5L133.5 140.5Q134.5 144.1 135.6 147.9Q136.8 151.6 137.7 154.8Q138.7 158 139.2 160.1H139.9Q143 149.5 146.2 137.3Q149.5 125.1 152 113.5Q156 111.3 161.1 111.3ZM182.3 139.4H201.9V175.9Q200.7 176.2 198.3 176.6Q195.9 177 193.2 177Q187.5 177 184.9 175Q182.3 172.9 182.3 167.8ZM201.9 145.6H182.3V112.8Q183.6 112.5 185.9 112.1Q188.3 111.7 191.1 111.7Q196.8 111.7 199.3 113.7Q201.9 115.7 201.9 120.9ZM258.8 160.4V120.6L278.3 120.6V162.9Q278.3 166 277 168.1Q275.7 170.3 272.8 172.1Q269.2 174.4 263.5 176.2Q257.7 178 250.2 178Q239.2 178 231.3 174.3Q223.3 170.6 219 163.2Q214.7 155.7 214.7 144.6Q214.7 133 219.1 125.5Q223.5 118 231 114.4Q238.5 110.7 247.7 110.7Q252.4 110.7 256.1 111.7Q259.9 112.8 262.2 114.2V130.4Q260.3 128.8 257.3 127.5Q254.3 126.1 250.3 126.1Q245.6 126.1 242.1 128.1Q238.5 130 236.5 134.1Q234.6 138.2 234.6 144.6Q234.6 153.8 238.7 158.2Q242.9 162.5 250.1 162.5Q253 162.5 255.2 161.8Q257.4 161.1 258.8 160.4ZM278.3 124.4 258.7 124.5V90.1Q260 89.7 262.4 89.3Q264.8 88.9 267.5 88.9Q273.2 88.9 275.8 90.9Q278.3 92.8 278.3 98.1ZM319.9 163.5Q322.9 163.5 325.9 162.9Q328.8 162.3 330.2 161.4V148.8L319 149.8Q314.6 150.1 312 151.7Q309.4 153.4 309.4 156.5Q309.4 159.7 311.9 161.6Q314.3 163.5 319.9 163.5ZM319.1 110.7Q332.8 110.7 340.9 116.4Q349.1 122.1 349.1 134.2V164.2Q349.1 167.5 347.4 169.5Q345.7 171.5 343.1 173Q339.2 175.3 333.3 176.7Q327.4 178 319.9 178Q306.4 178 298.4 172.8Q290.4 167.6 290.4 157.1Q290.4 148.2 295.9 143.3Q301.5 138.5 312.4 137.4L330.1 135.6V134Q330.1 129.5 326.6 127.5Q323.1 125.5 316.6 125.5Q311.6 125.5 306.8 126.7Q301.9 127.9 298.1 129.6Q296.5 128.4 295.4 126.3Q294.3 124.1 294.3 121.8Q294.3 116.2 300.3 113.7Q304.1 112.2 309.2 111.4Q314.3 110.7 319.1 110.7ZM413.8 111.3Q417.9 111.3 420.6 113.1Q423.4 114.9 423.4 119.2Q423.4 121.5 422 126.5Q420.7 131.6 418.5 138.1Q416.3 144.7 413.7 151.6Q411 158.5 408.4 164.5Q405.8 170.5 403.7 174.4Q402.2 175.5 399.1 176.3Q395.9 177.2 392.1 177.2Q387.6 177.2 384.4 176Q381.1 174.8 379.8 172.3Q378.4 169.6 376.3 164.5Q374.2 159.5 371.8 153.1Q369.4 146.7 367 139.8Q364.7 133 362.7 126.7Q360.7 120.3 359.5 115.5Q361.2 113.8 363.9 112.6Q366.6 111.3 369.8 111.3Q373.9 111.3 376.5 113.1Q379.1 114.8 380.4 119.5L386.2 140.5Q387.3 144.1 388.4 147.9Q389.5 151.6 390.5 154.8Q391.5 158 392 160.1H392.6Q395.8 149.5 399 137.3Q402.2 125.1 404.7 113.5Q408.8 111.3 413.8 111.3ZM443.7 153.5 442.9 140.3 475.7 135.2Q475.3 131.5 472.5 128.3Q469.6 125.2 463.9 125.2Q457.9 125.2 453.9 129.2Q450 133.2 449.8 140.7L450.4 149.8Q451.6 156.9 456.6 160.1Q461.6 163.2 468.6 163.2Q474.1 163.2 479 161.6Q483.9 160.1 486.8 158.3Q488.8 159.5 490.1 161.6Q491.4 163.7 491.4 166.1Q491.4 170 488.3 172.7Q485.1 175.4 479.7 176.7Q474.2 178 467.2 178Q457 178 448.9 174.2Q440.8 170.3 436.2 162.6Q431.6 155 431.6 143.5Q431.6 135.1 434.3 128.9Q436.9 122.6 441.5 118.6Q446 114.6 451.8 112.7Q457.6 110.7 463.8 110.7Q472.9 110.7 479.6 114.3Q486.4 117.9 490.3 124.1Q494.1 130.3 494.1 138.5Q494.1 142.6 491.9 144.7Q489.7 146.8 485.7 147.3ZM500.3 169.6Q500.3 166.2 502.4 163.9Q504.6 161.6 508.1 161.6Q511.7 161.6 513.8 163.9Q515.9 166.2 515.9 169.6Q515.9 172.9 513.8 175.1Q511.7 177.4 508.1 177.4Q504.6 177.4 502.4 175.1Q500.3 172.9 500.3 169.6ZM546.4 142.1Q541.5 142.1 538 145.3Q534.5 148.4 534.5 154.5Q534.5 160.6 537.9 163.7Q541.2 166.7 546.3 166.7Q549.2 166.7 551.5 166Q553.7 165.2 555.2 164.3Q556.8 165.4 557.6 166.7Q558.4 168 558.4 169.8Q558.4 173.2 554.8 175.2Q551.2 177.3 544.9 177.3Q537.7 177.3 532.3 174.8Q526.9 172.2 524 167.1Q521 162 521 154.5Q521 146.8 524.2 141.7Q527.4 136.6 532.8 134Q538.1 131.5 544.5 131.5Q550.7 131.5 554.2 133.7Q557.8 135.9 557.8 139.3Q557.8 140.9 557.1 142.2Q556.3 143.5 555.2 144.5Q553.6 143.6 551.4 142.8Q549.2 142.1 546.4 142.1ZM572.9 176H567.6Q566.3 174.9 565.6 173.4Q564.9 171.9 564.9 170Q564.9 168.4 565.6 166.9Q566.4 165.3 567.5 163.9L593.6 132.8H598.3Q599.5 134 600.3 135.4Q601 136.9 601 138.8Q601 140.4 600.3 142Q599.5 143.5 598.4 144.9ZM595.6 132.8V143.2H566.6Q566.1 142.4 565.7 141Q565.3 139.6 565.3 138.1Q565.3 135.3 566.5 134.1Q567.8 132.8 569.8 132.8ZM571.3 176V165.6H600.6Q601.1 166.4 601.6 167.8Q602 169.2 602 170.8Q602 173.5 600.8 174.8Q599.5 176 597.4 176Z" fill="#FDF8F1"/>
+      <g>
+        <g transform="translate(173.2 35.3) scale(0.5544)">
+          <polygon points="94.3,5.4 5.4,50.9 28.8,60.4" fill="#FDF8F1" stroke="#036766" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/>
+          <polygon points="94.3,5.4 43.1,69.8 43.7,74.1 56.6,97" fill="#FDF8F1" stroke="#036766" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/>
+          <polygon points="94.3,5.4 28.8,60.4 28.8,77.6 43.7,74.1 43.1,69.8" fill="#FDF8F1" stroke="#036766" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/>
+        </g>
+      </g>
+      <g transform="translate(425.9 43.2) scale(0.6600)">
+        <polygon points="4.3,24.6 51.5,47.8 22,68.5" fill="#FDF8F1" stroke="#036766" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/>
+        <polygon points="95.7,15.9 51.5,47.8 77.6,67.7" fill="#FDF8F1" stroke="#036766" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/>
+        <polygon points="22,68.5 51.5,47.8 77.6,67.7" fill="#FDF8F1" stroke="#036766" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/>
+        <polygon points="49.4,4.3 31.9,37.9 51.5,47.8 68.5,34.5" fill="#FDF8F1" stroke="#036766" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/>
+      </g>
+    </svg>
+      <h1>Vzdělávací hry pro děti</h1>
+      <p class="podnadpis">
+        <span lang="en">Learning games for children</span>
+        <span lang="fr">Jeux éducatifs pour enfants</span>
+        <span lang="uk">Навчальні ігри для дітей</span>
+      </p>
+    </div>
+    <div class="kruh"><img src="/assets/img/liska-lupa.webp" width="520" height="481" alt=""></div>
+  </header>
+
+  <ul class="jazyky-karty" aria-label="Vyberte jazyk / Choose a language">
+    <li><a class="karta jazyk-karta" href="/cs/" lang="cs" hreflang="cs" data-jazyk="cs">
+      <span class="doporuceno" hidden>Doporučeno podle vašeho prohlížeče</span>
+      <h2>Čeština</h2>
+      <p>Výukové hry pro 1. stupeň ZŠ, které vznikají přímo ve třídě. Online, zdarma a bez registrace.</p>
+      <span class="pokracovat">Pokračovat česky →</span>
+    </a></li>
+    <li><a class="karta jazyk-karta" href="/uk/" lang="uk" hreflang="uk" data-jazyk="uk">
+      <span class="doporuceno" hidden>Рекомендовано для вашого браузера</span>
+      <h2>Українська</h2>
+      <p>Навчальні ігри для початкової школи, які створюються безпосередньо в класі. Онлайн, безкоштовно й без реєстрації.</p>
+      <span class="pokracovat">Продовжити українською →</span>
+    </a></li>
+    <li><a class="karta jazyk-karta" href="/en/" lang="en" hreflang="en" data-jazyk="en">
+      <span class="doporuceno" hidden>Suggested for your browser</span>
+      <h2>English</h2>
+      <p>Learning games for primary school, made in a real classroom. Online, free and with no sign-up.</p>
+      <span class="pokracovat">Continue in English →</span>
+    </a></li>
+    <li><a class="karta jazyk-karta" href="/fr/" lang="fr" hreflang="fr" data-jazyk="fr">
+      <span class="doporuceno" hidden>Suggéré pour votre navigateur</span>
+      <h2>Français</h2>
+      <p>Des jeux éducatifs pour l’école primaire, conçus en classe. En ligne, gratuits et sans inscription.</p>
+      <span class="pokracovat">Continuer en français →</span>
+    </a></li>
+  </ul>
+
+  <section class="karta pamet" aria-labelledby="pamet-nadpis">
+    <h2 id="pamet-nadpis">Stačí vybrat jednou · <span lang="en">Choose once</span> · <span lang="fr">Un seul choix suffit</span> · <span lang="uk">Достатньо вибрати один раз</span></h2>
+    <p>Váš prohlížeč si zvolený jazyk zapamatuje a příště vás pustí rovnou dál. Volba zůstane jen ve vašem zařízení, nikam ji neposílám. Jazyk můžete kdykoli změnit v menu nahoře na stránce.</p>
+    <p lang="uk">Ваш браузер запам’ятає вибрану мову й наступного разу одразу відкриє потрібну версію. Вибір зберігається лише на вашому пристрої й нікуди не надсилається. Змінити мову можна будь-коли в меню вгорі сторінки.</p>
+    <p lang="en">Your browser will remember the language you choose and take you straight there next time. The choice stays on your device and is never sent anywhere. You can change the language at any time in the menu at the top of the page.</p>
+    <p lang="fr">Votre navigateur retiendra la langue choisie et vous y emmènera directement la prochaine fois. Ce choix reste sur votre appareil et n’est envoyé nulle part. Vous pouvez changer de langue à tout moment dans le menu en haut de la page.</p>
+  </section>
+</main>
+<footer class="vyber-paticka">
+  <p>© 2026 Zvídavě · Bez registrace, bez reklam a bez sběru dat o dětech.</p>
+</footer>
+<script>
+(function () {
+  var karty = document.querySelectorAll('.jazyk-karta');
+  /* Jazyk prohlížeče jen zvýrazní doporučenou kartu, nepřesměrovává. */
+  var jazyky = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']);
+  var doporuceny = null;
+  for (var i = 0; i < jazyky.length && !doporuceny; i++) {
+    var j = String(jazyky[i]).slice(0, 2).toLowerCase();
+    if (['cs', 'en', 'fr', 'uk'].indexOf(j) !== -1) doporuceny = j;
+  }
+  karty.forEach(function (a) {
+    if (a.dataset.jazyk === doporuceny) {
+      a.classList.add('doporucena');
+      a.querySelector('.doporuceno').hidden = false;
+    }
+    a.addEventListener('click', function () {
+      try { localStorage.setItem('zvidave-jazyk', a.dataset.jazyk); } catch (e) {}
+    });
+  });
+})();
+</script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 // Text z QR kódu je za znakem #, takže každý odkaz se otevře z uložené kopie.
 // __LANG__ doplní build.py: '' pro češtinu (listy-v2), 'en-' pro angličtinu (listy-en-v2).
 // Při nasazení nové verze zvyš číslo na konci.
-const CACHE = 'listy-v2';
+const CACHE = 'listy-v3';
 // maže jen starší cache stejného jazyka – česká a anglická verze běží na jedné doméně
 const FAMILY = CACHE.replace(/\d+$/, '');
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
