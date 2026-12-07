@@ -82,7 +82,7 @@
     <a href="#chystam">Co chystám</a>
     <a href="#ucitele">Pro učitele</a>
     <a href="#projekt">O projektu</a>
-    <a href="#blog">Blog</a>
+    <!-- BLOG: odkaz zapnout s prvním článkem – <a href="#blog">Blog</a> -->
     <div class="jazyky" role="group" aria-label="Jazyk webu">
       <a href="./" lang="cs" aria-current="true" aria-label="Čeština">CZ</a>
       <a href="../en/" lang="en" hreflang="en" aria-label="English">EN</a>
@@ -196,9 +196,9 @@
     </article>
     <article class="list">
       <span class="zalozka zalozka-priroda">Příroda a svět</span>
-      <span class="razitko" style="--natoceni:-3deg">V přípravě</span>
-      <h3>Listy</h3>
+      <h3><a href="listy/">Listy</a></h3>
       <p class="tlumeny">Čtení po slabikách s krátkými příběhy o přírodě, technice a matematice. Texty se dají vytisknout nebo pustit dětem na tabletech.</p>
+      <a class="tl tl-zelene list-odkaz" href="listy/">Otevřít Listy</a>
     </article>
     <article class="list list-napad">
       <span class="zalozka zalozka-mat">Matematika</span>
@@ -260,7 +260,8 @@
   </div>
 </section>
 
-<section class="obal sekce dve-casti dve-casti-blog" id="blog" aria-labelledby="blog-nadpis">
+<!-- BLOG: sekce je skrytá, dokud nebude první článek – pak smaž hidden a zapni odkazy v menu a patičce -->
+<section class="obal sekce dve-casti dve-casti-blog" id="blog" aria-labelledby="blog-nadpis" hidden>
   <div class="hlavicka-sekce">
     <p class="stitek-sekce">Blog</p>
     <h2 id="blog-nadpis">Jak hry vznikají</h2>
@@ -319,7 +320,7 @@
       <a href="#chystam">Co chystám</a>
       <a href="#ucitele">Pro učitele</a>
       <a href="#projekt">O projektu</a>
-      <a href="#blog">Blog</a>
+      <!-- BLOG: odkaz zapnout s prvním článkem – <a href="#blog">Blog</a> -->
       <a href="#kontakt">Kontakt</a>
     </nav>
   </div>

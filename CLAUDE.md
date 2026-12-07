@@ -30,6 +30,7 @@ Starší soubory `assets/css/main.css`, `bold.css`, `assets/js/main.js`, `bold.j
 - Texty nesmí znít jako od AI: žádná hesla a úderné jednověté pointy, žádné trojice do rytmu, žádné dramatické dvojtečky, žádné marketingové sliby. Raději jednoduše a věcně jako dobrý vzdělávací web (NPI, RVP.CZ).
 - Typografie: pomlčka je vždy n-dash (–), nikdy em-dash (—). V češtině nezlomitelná mezera za jednopísmennými předložkami a spojkami (v, k, s, z, o, u, a, i) a mezi číslem a jednotkou. Ve francouzštině nezlomitelná mezera před ? ! : ;. V ukrajinštině apostrof ’.
 - Hry ani web nesbírají data o dětech. Nepřidávat analytiku, sledovací pixely ani formuláře sbírající e-maily bez výslovného souhlasu Baru (newsletter byl zvažován a odložen).
+- Listy (čtení po slabikách) jsou v `cs/listy/` a `en/listy/`, sestavené z repozitáře barhlink/listy. Na české úvodní stránce na ně vede karta v „Co chystám“, v ostatních jazycích mají zatím razítko „V přípravě“.
 - Žádné body, žebříčky, časomíra, konfety ani blikající odměny – viz zásady v sekci O projektu.
 
 ### Design systém
@@ -42,7 +43,7 @@ Starší soubory `assets/css/main.css`, `bold.css`, `assets/js/main.js`, `bold.j
 
 ### Otevřené úkoly
 
-1. **Blog** – karta článku má zástupné texty (`[datum]`, `[Název článku]`, perex, `href="#"`). Hledej komentář `BLOG` ve všech čtyřech souborech. Články budou nejspíš jen česky – u cizích jazyků to pak napsat.
+1. **Blog** – sekce je zatím skrytá (`hidden`) a odkazy na ni v menu a patičce jsou zakomentované, dokud nebude první článek. Karta článku má zástupné texty (`[datum]`, `[Název článku]`, perex, `href="#"`). Hledej komentář `BLOG` ve všech čtyřech souborech. Články budou nejspíš jen česky – u cizích jazyků to pak napsat.
 2. **Kontaktní e-mail** – teď je tam školní adresa. Zvážit vlastní adresu projektu.
 3. **Ověřit tvrzení na stránce:** zda hry opravdu fungují na interaktivní tabuli a zda Badatelský deník už existuje.
 4. **Cizí jazyky:** hry jsou zatím jen česky (u Vrstvičky je štítek „in Czech“ apod., Listy mají větu, že texty jsou česky). Kontakt slibuje odpověď česky nebo anglicky – nechat Baru potvrdit.
