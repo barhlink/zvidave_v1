@@ -149,6 +149,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px;b
 .minihra-text{display:flex;flex-direction:column;gap:16px}
 .minihra-text img{width:200px;margin-top:16px}
 .minihra-plocha{display:flex;flex-direction:column;gap:24px}
+.uroven{display:flex;flex-wrap:wrap;gap:8px}
+.uroven button{min-height:48px;padding:0 20px;border:1px solid var(--zelena);border-radius:999px;background:transparent;color:var(--zelena);font-family:var(--text);font-size:17px;font-weight:700;cursor:pointer;transition:background-color .15s ease}
+.uroven button:hover{background:var(--zelena-svetla)}
+.uroven button[aria-pressed="true"]{background:var(--zelena);color:#fff}
 .dlazdice{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .dlazdice button{height:72px;border:none;border-radius:var(--r-s);background:var(--zelena-svetla);color:var(--ink);font-family:var(--nadpisy);font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color .15s ease,transform .1s ease}
 .dlazdice button:hover{background:#D3EBE6}

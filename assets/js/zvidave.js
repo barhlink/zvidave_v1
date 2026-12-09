@@ -7,7 +7,8 @@
       "remove": "Odebrat ",
       "pick": "Vyber čísla.",
       "missing": "Chybí {n}.",
-      "exact": "Přesně 10. Povedlo se.",
+      "exact": "Přesně {c}. Povedlo se.",
+      "title": "Najdi čísla, jejichž součet je {c}",
       "over": "O {n} víc. Zkus jedno číslo odebrat."
     },
     "en": {
@@ -15,7 +16,8 @@
       "remove": "Remove ",
       "pick": "Pick some numbers.",
       "missing": "{n} to go.",
-      "exact": "Exactly 10. You found it.",
+      "exact": "Exactly {c}. You found it.",
+      "title": "Find numbers that add up to {c}",
       "over": "{n} too many. Try removing one number."
     },
     "fr": {
@@ -23,7 +25,8 @@
       "remove": "Retirer ",
       "pick": "Choisis des nombres.",
       "missing": "Il manque {n}.",
-      "exact": "Exactement 10. Tu as trouvé.",
+      "exact": "Exactement {c}. Tu as trouvé.",
+      "title": "Trouve des nombres dont la somme fait {c}",
       "over": "{n} de trop. Essaie de retirer un nombre."
     },
     "uk": {
@@ -31,7 +34,8 @@
       "remove": "Прибрати ",
       "pick": "Вибери числа.",
       "missing": "Бракує {n}.",
-      "exact": "Рівно 10. Вийшло.",
+      "exact": "Рівно {c}. Вийшло.",
+      "title": "Знайди числа, сума яких дорівнює {c}",
       "over": "На {n} більше. Спробуй прибрати одне число."
     }
   };
@@ -149,21 +153,67 @@
     });
   }
 
-  /* ---------- Minihra: součet 10 ---------- */
-  var SADY = [[3, 7, 2, 8, 5, 4, 6, 1, 9], [6, 1, 9, 4, 2, 8, 3, 5, 7], [4, 8, 1, 5, 9, 2, 7, 3, 6]];
+  /* ---------- Minihra: najdi čísla se zadaným součtem ----------
+     Tři obtížnosti: do 10, do 20, do 100 (po desítkách). Každý příklad má
+     nový náhodný cíl a dlaždice se skládají tak, aby řešení vždy existovalo. */
+  var UROVNE = {
+    10:  { cile: [5, 6, 7, 8, 9, 10], min: 1, max: 9, krok: 1 },
+    20:  { cile: [11, 12, 13, 14, 15, 16, 17, 18, 19, 20], min: 1, max: 12, krok: 1 },
+    100: { cile: [50, 60, 70, 80, 90, 100], min: 10, max: 90, krok: 10 }
+  };
+  var POCET = 9;
   var mrizka = document.getElementById('dlazdice');
   var soucetEl = document.getElementById('soucet');
+  var cilEl = document.getElementById('cil');
+  var nadpis = document.getElementById('hra-nadpis');
   var stavEl = document.getElementById('stav');
   var pruh = document.getElementById('pruh');
   var vypln = document.getElementById('pruh-vypln');
   var dalsi = document.getElementById('dalsi');
+  var urovenTl = document.querySelectorAll('.uroven [data-uroven]');
   if (!mrizka) return;
 
-  var sada = 0;
+  var nahodne = function (od, doN, krok) {
+    return od + krok * Math.floor(Math.random() * ((doN - od) / krok + 1));
+  };
+
+  /* Řešení ze 2–3 čísel, zbytek dlaždic náhodně, pak zamíchat. */
+  function novyPriklad(u, cil) {
+    var r = UROVNE[u];
+    if (cil === undefined) cil = r.cile[Math.floor(Math.random() * r.cile.length)];
+    var reseni;
+    for (var pokus = 0; pokus < 200; pokus++) {
+      var kolik = cil >= 3 * r.min && Math.random() < 0.4 ? 3 : 2;
+      reseni = [];
+      var zbyva = cil;
+      for (var k = 0; k < kolik - 1; k++) {
+        var horni = Math.min(r.max, zbyva - r.min * (kolik - 1 - k));
+        if (horni < r.min) break;
+        var n = nahodne(r.min, horni, r.krok);
+        reseni.push(n);
+        zbyva -= n;
+      }
+      if (reseni.length === kolik - 1 && zbyva >= r.min && zbyva <= r.max) { reseni.push(zbyva); break; }
+    }
+    var cisla = reseni.slice();
+    while (cisla.length < POCET) cisla.push(nahodne(r.min, r.max, r.krok));
+    for (var i = cisla.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = cisla[i]; cisla[i] = cisla[j]; cisla[j] = t;
+    }
+    return { cil: cil, cisla: cisla };
+  }
+
+  var uroven = 10;
+  var priklad = novyPriklad(10, 10); /* první příklad odpovídá textu v HTML (součet 10) */
   var vybrane = [];
 
   function vykresli() {
-    var cisla = SADY[sada % SADY.length];
+    var cil = priklad.cil;
+    var cisla = priklad.cisla;
+    nadpis.textContent = tx.title.replace('{c}', cil);
+    cilEl.textContent = cil;
+    pruh.setAttribute('aria-valuemax', String(cil));
     mrizka.textContent = '';
     cisla.forEach(function (n, i) {
       var b = document.createElement('button');
@@ -184,22 +234,32 @@
 
     var soucet = vybrane.reduce(function (a, i) { return a + cisla[i]; }, 0);
     soucetEl.textContent = soucet;
-    pruh.setAttribute('aria-valuenow', String(Math.min(soucet, 10)));
-    vypln.style.width = Math.min(soucet, 10) * 10 + '%';
-    vypln.style.backgroundColor = soucet > 10 ? 'var(--okrova)' : 'var(--zelena)';
+    pruh.setAttribute('aria-valuenow', String(Math.min(soucet, cil)));
+    vypln.style.width = Math.min(soucet / cil, 1) * 100 + '%';
+    vypln.style.backgroundColor = soucet > cil ? 'var(--okrova)' : 'var(--zelena)';
 
-    stavEl.classList.toggle('hotovo', soucet === 10);
+    stavEl.classList.toggle('hotovo', soucet === cil);
     if (soucet === 0) stavEl.textContent = tx.pick;
-    else if (soucet < 10) stavEl.textContent = tx.missing.replace('{n}', 10 - soucet);
-    else if (soucet === 10) stavEl.textContent = tx.exact;
-    else stavEl.textContent = tx.over.replace('{n}', soucet - 10);
+    else if (soucet < cil) stavEl.textContent = tx.missing.replace('{n}', cil - soucet);
+    else if (soucet === cil) stavEl.textContent = tx.exact.replace('{c}', cil);
+    else stavEl.textContent = tx.over.replace('{n}', soucet - cil);
   }
 
-  dalsi.addEventListener('click', function () {
-    sada += 1;
+  function dalsiPriklad() {
+    var predchozi = priklad.cil;
+    do { priklad = novyPriklad(uroven); } while (priklad.cil === predchozi && UROVNE[uroven].cile.length > 1);
     vybrane = [];
     vykresli();
+  }
+
+  urovenTl.forEach(function (b) {
+    b.addEventListener('click', function () {
+      uroven = Number(b.getAttribute('data-uroven'));
+      urovenTl.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      dalsiPriklad();
+    });
   });
+  dalsi.addEventListener('click', dalsiPriklad);
 
   vykresli();
 })();

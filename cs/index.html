@@ -166,10 +166,15 @@
       <img src="../assets/img/liska-cisla.webp" width="357" height="294" alt="" loading="lazy">
     </div>
     <div class="minihra-plocha">
+      <div class="uroven" role="group" aria-label="Obtížnost">
+        <button type="button" data-uroven="10" aria-pressed="true">Do 10</button>
+        <button type="button" data-uroven="20" aria-pressed="false">Do 20</button>
+        <button type="button" data-uroven="100" aria-pressed="false">Do 100</button>
+      </div>
       <div class="dlazdice" id="dlazdice" role="group" aria-label="Čísla"></div>
       <div class="soucet">
         <span class="tlumeny maly">Tvůj součet</span>
-        <span class="soucet-cislo"><span id="soucet">0</span> / 10</span>
+        <span class="soucet-cislo"><span id="soucet">0</span> / <span id="cil">10</span></span>
       </div>
       <div class="pruh" role="progressbar" aria-label="Součet" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="pruh"><div id="pruh-vypln"></div></div>
       <div class="minihra-dole">

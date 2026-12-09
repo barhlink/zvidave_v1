@@ -167,10 +167,15 @@
       <img src="../assets/img/liska-cisla.webp" width="357" height="294" alt="" loading="lazy">
     </div>
     <div class="minihra-plocha">
+      <div class="uroven" role="group" aria-label="Level">
+        <button type="button" data-uroven="10" aria-pressed="true">Up to 10</button>
+        <button type="button" data-uroven="20" aria-pressed="false">Up to 20</button>
+        <button type="button" data-uroven="100" aria-pressed="false">Up to 100</button>
+      </div>
       <div class="dlazdice" id="dlazdice" role="group" aria-label="Numbers"></div>
       <div class="soucet">
         <span class="tlumeny maly">Your total</span>
-        <span class="soucet-cislo"><span id="soucet">0</span> / 10</span>
+        <span class="soucet-cislo"><span id="soucet">0</span> / <span id="cil">10</span></span>
       </div>
       <div class="pruh" role="progressbar" aria-label="Total" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="pruh"><div id="pruh-vypln"></div></div>
       <div class="minihra-dole">
