@@ -26,6 +26,7 @@ Starší soubory `assets/css/main.css`, `bold.css`, `assets/js/main.js`, `bold.j
 
 ### Pravidla pro úpravy
 
+- **Po změně `zvidave.css`, `azbuka.css` nebo `zvidave.js` zvyš ve všech čtyřech `index.html` číslo verze v odkazu** (`?v=2026-12-09` → dnešní datum). GitHub Pages posílá soubory s platností 10 minut, bez nové verze by prohlížeče mohly mít novou stránku se starým skriptem.
 - **Každá změna textu nebo struktury se dělá ve všech čtyřech jazycích.** Zdrojem je čeština.
 - Minihra bere texty ze slovníku `TEXTY` v `zvidave.js` podle `<html lang>`.
 - Čeština: spisovně, první osoba, ženský rod („vyzkoušela“). Návštěvníky oslovovat „vy“, děti v minihře „ty“. Oslovovat učitelky i učitele, ne jen generické maskulinum.
